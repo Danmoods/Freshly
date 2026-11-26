@@ -1,0 +1,26 @@
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases
+backend/instance/
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+
+# Testing files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# React dependencies
+node_modules/
+dist/
