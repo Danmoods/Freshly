@@ -2,7 +2,7 @@ from flask import Flask, jsonify
 from flask_migrate import Migrate
 from flask_cors import CORS
 
-from config import Config
+from config import get_config
 from models import db
 
 from routes.product_routes import product_bp
@@ -13,10 +13,15 @@ from routes.admin_routes import admin_bp
 from routes.feedback_routes import feedback_bp
 
 
+
 migrate = Migrate()
 
 
-def create_app(config_class=Config):
+def create_app(config_class=None):
+
+    if config_class is None:
+
+        config_class = get_config()
 
     app = Flask(__name__)
 
@@ -29,10 +34,7 @@ def create_app(config_class=Config):
     # Allow communication with our React frontend
     CORS(
         app,
-        origins=[
-            "http://localhost:5173",
-            "http://127.0.0.1:5173"
-        ],
+        origins=app.config["CORS_ORIGINS"],
         allow_headers=[
             "Content-Type",
             "Authorization"
@@ -87,4 +89,4 @@ app = create_app()
 
 if __name__ == "__main__":
 
-    app.run(debug=True)
+    app.run(host="127.0.0.1")

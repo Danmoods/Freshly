@@ -16,6 +16,9 @@ backend/instance/
 .env
 .env.*
 
+# Allow example environment files
+!.env.example
+
 # Testing files
 .pytest_cache/
 .coverage
@@ -24,3 +27,37 @@ htmlcov/
 # React dependencies
 node_modules/
 dist/
+
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+backend/instance/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# React
+node_modules/
+dist/
+
+# IDE
+.vscode/
